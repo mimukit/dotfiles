@@ -26,3 +26,16 @@ refreshPeriod = "168h"
 type = "git-repo"
 url = "https://github.com/tmux-plugins/tpm.git"
 refreshPeriod = "168h"
+
+
+{{- $devaloyRevision := "c7507d31f0419fa53f52d17ac539b15e48fb305a" }}
+
+[".config/agents/AGENTS.md"]
+type = "file"
+url = "https://raw.githubusercontent.com/mimukit/devaloy/{{ $devaloyRevision }}/config/agents/AGENTS.md"
+checksum.sha256 = "6b855e7414ec1ae4a398311bd4c8f404536fefef58a8ef7ed0bb54e588ae4cb1"
+
+[".claude/CLAUDE.md"]
+type = "file"
+url = "https://raw.githubusercontent.com/mimukit/devaloy/{{ $devaloyRevision }}/config/claude/CLAUDE.md"
+checksum.sha256 = "7db5c3b611a90f85de8b87fb4b33959be13db92da31acde1f4bcdda1b3561b99"
