@@ -77,6 +77,10 @@ RE_ADD_PATHS=(
   # Rex key bindings and custom actions (init.lua and the files it requires).
   # The app's look is not here; the extract step above handles it.
   "$HOME/.config/rex"
+  # Tinycast preferences only. Its clipboard, notes, snippets and AI chats
+  # live in ~/Library/Application Support/com.abueammar.tinycast, which
+  # chezmoi does not manage.
+  "$HOME/.config/tinycast/settings.json"
   # Codex (~/.codex): stable config files only. Secrets (auth.json), history,
   # logs, caches, sqlite DBs, sessions and other runtime state are excluded.
   #
