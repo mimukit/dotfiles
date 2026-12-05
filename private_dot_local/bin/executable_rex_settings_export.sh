@@ -44,6 +44,8 @@ PREFIX = "Workspace."
 DENY = {
     "Workspace.lastFocusedSession",                 # an ID on this machine
     "Workspace.activityGroupingResetToPriority",    # a one-time migration flag
+    "Workspace.openWindows",                        # window frames and session IDs
+    "Workspace.programActivitySeen",                # dated activity alert records
 }
 
 domain = plistlib.loads(sys.stdin.buffer.read())  # load() needs a seekable file
