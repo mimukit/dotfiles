@@ -1,7 +1,10 @@
 tap "ardia-browser/tap"
 tap "infisical/get-cli", trusted: true
+tap "momenbasel/tap", trusted: { casks: ["puremac"] }
 # Run your GitHub Actions locally
 brew "act"
+# Data validation using Python type hints
+brew "pydantic"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
 # Automate deployment, configuration, and upgrading
@@ -18,10 +21,6 @@ brew "bat"
 brew "biome"
 # Generic-purpose lossless compression algorithm by Google
 brew "brotli"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
-# Secure and free password manager for all of your devices
-brew "bitwarden-cli"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
 # Incredibly fast JavaScript runtime, bundler, test runner, and package manager
@@ -98,6 +97,8 @@ brew "lazydocker"
 brew "lazygit"
 # Terminal file manager
 brew "lf"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
 # Exposes your localhost to the world for easy testing and sharing
 brew "localtunnel"
 # Keep your Mac's application settings in sync
@@ -114,10 +115,6 @@ brew "mole"
 brew "mongocli"
 # MongoDB Shell to connect, configure, query, and work with your MongoDB database
 brew "mongosh"
-# Data validation using Python type hints
-brew "pydantic"
-# CLI for MySQL with auto-completion and syntax highlighting
-brew "mycli"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Trigger notifications when a process completes
@@ -140,8 +137,6 @@ brew "psgrep"
 brew "python-setuptools"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.11"
-# Develop and deploy code with zero configuration
-brew "railway"
 # Rsync for cloud storage
 brew "rclone"
 # SVG rendering tool and library
@@ -200,8 +195,6 @@ brew "wireshark"
 brew "yazi"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# The official Infisical CLI
-brew "infisical/get-cli/infisical", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
@@ -218,16 +211,10 @@ cask "android-platform-tools"
 cask "anydesk"
 # Web browser with Arc's sidebar and Dia's polish
 cask "ardia-browser/tap/ardia", trusted: true
-# Utility to create and modify archives
-cask "betterzip"
 # Send any size file between devices
 cask "blip"
 # File manager
 cask "bloom"
-# OpenAI's official ChatGPT desktop app
-cask "chatgpt"
-# Anthropic's official Claude AI desktop app
-cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
 # Screen capturing tool
@@ -240,15 +227,13 @@ cask "coderabbit"
 cask "codex"
 # Disk space visualiser
 cask "daisydisk"
-# Voice and text chat software
-cask "discord"
 # Desktop client for Ente Auth
 cask "ente-auth"
-# Web browser
-cask "firefox"
 # Download manager with a torrent client
 cask "folx"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Finder replacement and FTP, SFTP, WebDAV and Amazon s3 client
 cask "forklift"
@@ -260,8 +245,6 @@ cask "gcloud-cli"
 cask "google-chrome"
 # Web browser
 cask "google-chrome@beta"
-# Chromium-based web browser
-cask "helium-browser"
 # Utility to hide menu bar items
 cask "hiddenbar"
 # Homebrew's official GUI
@@ -278,8 +261,6 @@ cask "istat-menus"
 cask "iterm2"
 # File archiver
 cask "keka"
-# App to manage software development and track bugs
-cask "linear"
 # WordPress local development tool by Flywheel
 cask "local"
 # Trims video and audio files losslessly
@@ -296,16 +277,12 @@ cask "memory-cleaner"
 cask "notion"
 # Calculator and converter application
 cask "numi"
-# Open-source software for live streaming and screen recording
-cask "obs"
 # Verify system files structure, run miscellaneous maintenance and more
 cask "onyx"
 # Android file transfer
 cask "openmtp"
 # Replacement for Docker Desktop
 cask "orbstack"
-# Self-hosted daemon for AI coding agents
-cask "paseo"
 # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "pearcleaner"
 # Podcast platform
@@ -316,12 +293,10 @@ cask "proxifier"
 cask "proxyman"
 # App that enables mouse-free UI interaction
 cask "shortcat"
-# Music streaming service
-cask "spotify"
+# Dictation and transcription app with AI-powered editing
+cask "spokenly"
 # Text editor for code, markup and prose
 cask "sublime-text"
-# Dictation tool including LLM reformatting
-cask "superwhisper"
 # VPN client for secure internet access and private browsing
 cask "surfshark"
 # Minimal GUI for AI code agents
@@ -338,8 +313,6 @@ cask "ticktick"
 cask "tinycast"
 # Speech-to-text and AI text processing
 cask "typewhisper"
-# Open-source code editor
-cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
@@ -358,5 +331,5 @@ mas "Battery Monitor", id: 836505650
 mas "Kindle", id: 302584613
 mas "Klack", id: 6446206067
 mas "Pastel", id: 413897608
-mas "Session", id: 1521432881
+mas "Quick CSV", id: 1206514629
 mas "TeraCopy", id: 1378806557
