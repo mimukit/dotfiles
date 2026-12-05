@@ -22,14 +22,19 @@ Host brainaloy-ovh
 	HostName brainaloy-ovh
   IdentitiesOnly yes
 
+Host brainaloy-metal
+	User ubuntu
+	HostName brainaloy-metal
+  IdentitiesOnly yes
+
 Host devaloy-ovh
 	User dev
 	HostName devaloy-ovh
   IdentitiesOnly yes
 
-Host devaloy-insta
+Host devaloy-metal
 	User dev
-	HostName devaloy-insta
+	HostName devaloy-metal
   IdentitiesOnly yes
 
 Host devaloy-upbox
