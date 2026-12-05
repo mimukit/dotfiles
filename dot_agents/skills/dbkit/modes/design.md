@@ -1,8 +1,6 @@
 # Mode `design`: model a schema change
 
-Design turns a feature's data needs into a schema edit that matches the project and passes [the schema standard](../SKILL.md#the-schema-standard). It edits the project's schema source, generates the migration through the project's tool, and checks that migration before it reports. It never applies the migration.
-
-Run the steps in order. At each choice, make the call and give the reason in one line; offer one answer, never a menu.
+At each choice, make the call and give the reason in one line; offer one answer, never a menu.
 
 ### 1. Read the existing schema
 
@@ -14,7 +12,7 @@ Run [Stack detection](../SKILL.md#stack-detection) and [Project conventions win]
 
 Write down every entity and every fact the feature stores. Place each one under [Normalize first](../SKILL.md#normalize-first), then walk every heading of the schema standard against it, with the engine file's types (for Postgres, [Types to avoid](../engines/postgres.md#types-to-avoid) and [Index types](../engines/postgres.md#index-types)). Where the repo's convention overrides a rule, follow the repo and record the break as a finding.
 
-Every index names the query or constraint it serves under [Indexes earn their write cost](../SKILL.md#indexes-earn-their-write-cost), and every foreign key column gets its index under [Foreign keys and their index](../SKILL.md#foreign-keys-and-their-index).
+Every index names the query or constraint it serves under [Indexes earn their write cost](../SKILL.md#indexes-earn-their-write-cost), and every foreign key column gets its index under [Foreign keys and their index](../SKILL.md#foreign-keys-and-their-index). When the [Tenancy](../SKILL.md#tenancy) trigger fires, read [tenancy.md](../tenancy.md) and apply it too.
 
 A schema question with no change ends here: go to [Report the decisions](#5-report-the-decisions).
 
@@ -30,7 +28,7 @@ A change to a live table that needs more than one deploy (a rename, a drop, a ty
 
 ### 4. Check the generated migration
 
-Run `migrate` **check** on the generated file as the last step before the report: read [migrate.md](migrate.md) and follow its check branch. Fix every statement with a verdict other than safe, in the migration or the schema source, then check again.
+Run `migrate` **check** on the generated file as the last step before the report: read [migrate.md](migrate.md) and follow its check branch. Fix every statement with a verdict of **unsafe** or **safe with a change**, in the migration or the schema source, then check again. A **destroys data** verdict counts as a stated reason for the user to decide, as in [Check the written files](migrate.md#5-check-the-written-files).
 
 **Done when** the risk table shows every statement as safe, or each remaining verdict has a stated reason for the user to decide.
 
@@ -46,7 +44,7 @@ Report in chat:
 
 ### 6. Hand off
 
-**What changed.** Name each changed schema file and the migration file. State that no migration was applied. State whether a generator ran or you wrote the SQL by hand, and which `--help` or docs you read.
+**What changed.** Name each changed schema file and the migration file. State that no migration was applied. State whether a generator ran or you wrote the SQL by hand, and which `--help` or docs you read. Name each job or alert the engine file requires, such as partition creation, as operations work dbkit did not write.
 
 **Where it landed.** Give the path of each changed file.
 

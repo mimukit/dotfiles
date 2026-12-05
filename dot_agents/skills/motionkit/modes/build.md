@@ -1,12 +1,10 @@
 # Mode `build`: make one animation
 
-Build turns one request for motion into code that passes [the motion standard](../SKILL.md#the-motion-standard) on the first review. Two failures matter, and the first is worse: motion on something that should not move, and the right motion built from the wrong ingredients.
-
 Run the steps in order; the first two decide whether any later step runs. At each choice, make the call, give the reason in one line, and write the code. Offer one answer, never a menu. Every curve, duration, and spring comes from the standard or from the project's tokens, never from memory.
 
 ### 1. Gate the request
 
-Place the motion on a tier of [The frequency gate](../SKILL.md#the-frequency-gate), and apply its keyboard and function rules. A request that fails the gate gets the instant state change, or a static affordance, plus a one-line reason. Zero lines of motion code is a successful run here, so go straight to [Hand off](#9-hand-off).
+Place the motion on a tier of [The frequency gate](../SKILL.md#the-frequency-gate), and apply its keyboard and function rules. A request that fails the gate gets the instant state change, or a static affordance, plus a one-line reason. Then go straight to [Hand off](#9-hand-off).
 
 **Done when** the tier is named and the request either passes or has shipped as an instant change with its reason.
 
@@ -40,7 +38,7 @@ Component in the recipe list (press, popover or menu, tooltip, modal, drawer, to
 
 ### 5. Choose the properties
 
-Apply [Property cost](../SKILL.md#property-cost), [Physicality and origin](../SKILL.md#physicality-and-origin), and [Clip-path and transforms](../SKILL.md#clip-path-and-transforms). Name every transitioned property, start an entrance from almost its final state, and anchor a trigger-born surface at its trigger.
+Apply [Property cost](../SKILL.md#property-cost), [Physicality and origin](../SKILL.md#physicality-and-origin), and [Clip-path and transforms](../SKILL.md#clip-path-and-transforms). Name every transitioned property, start an in-place entrance from almost its final state and an edge entrance from the edge, and anchor a trigger-born surface at its trigger.
 
 **Done when** every animated property is listed by name, and each one is `transform`, `opacity`, `clip-path`, or carries a stated reason.
 
@@ -58,7 +56,7 @@ Apply [Interruptibility](../SKILL.md#interruptibility) and [Asymmetric timing](.
 
 ### 8. Ship reduced motion and pointer gating
 
-Apply [Reduced motion and pointer gating](../SKILL.md#reduced-motion-and-pointer-gating) in the same change as the animation, never as a follow-up. Keep the opacity and color that help a person follow the change, and drop the movement.
+Apply [Reduced motion and pointer gating](../SKILL.md#reduced-motion-and-pointer-gating) in the same change as the animation, never as a follow-up. Keep the opacity and color that help a person follow the change, and drop the movement; a status spinner follows the rotation rule there.
 
 **Done when** the diff holds a reduced-motion variant for every moving property and a fine-pointer gate around every hover motion.
 

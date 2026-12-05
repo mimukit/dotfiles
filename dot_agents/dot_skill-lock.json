@@ -6,333 +6,322 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/commitkit/SKILL.md",
-      "skillFolderHash": "23f644d2f36682e346c0b1f38f4cc97f0edc7758",
+      "skillFolderHash": "c4abbff89000f4fced5bfb4fa678483ed8af7300",
       "installedAt": "2026-07-12T07:54:50.328Z",
-      "updatedAt": "2026-11-09T21:02:36.059Z"
+      "updatedAt": "2026-11-28T08:25:59.057Z",
+      "commit": "366d480a79c73b037b28106000b81fe68534a104"
     },
     "humankit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/humankit/SKILL.md",
-      "skillFolderHash": "8f46f006edc773830646a78a0c521f22a435b4b4",
+      "skillFolderHash": "22c1cb68649b1db347fd371a566da5d15cdff080",
       "installedAt": "2026-07-12T07:54:50.330Z",
-      "updatedAt": "2026-11-09T21:02:36.062Z"
+      "updatedAt": "2026-11-17T11:17:28.334Z"
     },
     "prkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/prkit/SKILL.md",
-      "skillFolderHash": "bd9977b71503d40d24a9e04551b11e848b22a77a",
+      "skillFolderHash": "49a803cc0f3457e3a33d3525a3bcc8b2d3be5594",
       "installedAt": "2026-07-12T07:54:50.331Z",
-      "updatedAt": "2026-11-09T21:02:36.079Z"
+      "updatedAt": "2026-11-20T13:01:20.122Z"
     },
     "qakit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/qakit/SKILL.md",
-      "skillFolderHash": "46bf990a919fa8009810d0c7b19789abe67a5fbb",
+      "skillFolderHash": "c73b5760751c805c74e4637222149f632877dccb",
       "installedAt": "2026-07-12T12:37:16.350Z",
-      "updatedAt": "2026-11-09T21:02:36.081Z"
+      "updatedAt": "2026-11-17T11:17:28.340Z"
     },
     "grillkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/grillkit/SKILL.md",
-      "skillFolderHash": "ac60ec7cf8b42fee849dbb5ea751bda2d70edf07",
+      "skillFolderHash": "0370d5599108db0774e27d3f09dbf7181e782d56",
       "installedAt": "2026-07-13T06:59:02.760Z",
-      "updatedAt": "2026-11-09T21:02:36.062Z"
+      "updatedAt": "2026-11-20T13:01:20.184Z"
     },
     "handoffkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/handoffkit/SKILL.md",
-      "skillFolderHash": "ab2d4741b17c88b00e4465679b0617129d241266",
+      "skillFolderHash": "22109c5877a1120a20c24b540bd9770f77f02aae",
       "installedAt": "2026-07-13T07:42:45.053Z",
-      "updatedAt": "2026-11-09T21:02:36.062Z"
+      "updatedAt": "2026-11-17T11:17:28.333Z"
     },
     "issuekit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/issuekit/SKILL.md",
-      "skillFolderHash": "59c316824bb82ae390b375ed6b3bb69ef5505316",
+      "skillFolderHash": "7d056eb29234f8ff39af01425daf8c522b815b29",
       "installedAt": "2026-07-21T14:04:01.631Z",
-      "updatedAt": "2026-11-09T21:02:36.063Z"
+      "updatedAt": "2026-12-01T11:33:21.356Z",
+      "commit": "00067491d602ff4b441ea9af5630259f19d1b5a1"
     },
     "repokit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/repokit/SKILL.md",
-      "skillFolderHash": "9246d67858b315626817083862e5d0ed3bc3643b",
+      "skillFolderHash": "77ad3cdaf6fed15ff6dd8eb9f05de7bfb5a9dc61",
       "installedAt": "2026-07-21T14:04:01.632Z",
-      "updatedAt": "2026-11-09T21:02:36.092Z"
+      "updatedAt": "2026-11-17T11:17:28.341Z"
     },
     "implementkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/implementkit/SKILL.md",
-      "skillFolderHash": "0bbd44b243b2615677e262a8ac15298705c4af1c",
+      "skillFolderHash": "50323932fa658b613377bc0e1a10d24e9ca1c196",
       "installedAt": "2026-07-21T16:56:49.553Z",
-      "updatedAt": "2026-11-09T21:02:36.063Z"
+      "updatedAt": "2026-11-17T11:17:28.335Z"
     },
     "plankit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/plankit/SKILL.md",
-      "skillFolderHash": "0e02702e1e94a932061c10fe45b51c1cd4802e9a",
+      "skillFolderHash": "7a9aade572710f30be988de71b8d29207fd06d5a",
       "installedAt": "2026-07-21T16:56:49.554Z",
-      "updatedAt": "2026-11-09T21:02:36.077Z"
-    },
-    "orcakit": {
-      "source": "mimukit/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mimukit/skills.git",
-      "skillPath": "skills/orcakit/SKILL.md",
-      "skillFolderHash": "9db3c858966a555f8846f97ea0f8ed05e0454109",
-      "installedAt": "2026-07-21T21:07:41.889Z",
-      "updatedAt": "2026-11-09T21:02:36.076Z"
+      "updatedAt": "2026-12-01T11:33:21.436Z",
+      "commit": "00067491d602ff4b441ea9af5630259f19d1b5a1"
     },
     "reviewkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/reviewkit/SKILL.md",
-      "skillFolderHash": "5a6b6161a93e0fe33a50696d333b492b422af481",
+      "skillFolderHash": "03fef6e01e1487486738da4a22a2ff8258bf261e",
       "installedAt": "2026-07-21T21:07:41.893Z",
-      "updatedAt": "2026-11-09T21:02:36.093Z"
+      "updatedAt": "2026-11-21T14:14:58.612Z",
+      "commit": "0a9a8d23722074ef67f073b43e5198f18e4f09b1"
     },
     "verifykit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/verifykit/SKILL.md",
-      "skillFolderHash": "688732abe1e54eb1568a452f38fc1d05a350c2a3",
+      "skillFolderHash": "6f1109b0b47b05d07ea59471557d1198c8ae3aa8",
       "installedAt": "2026-07-22T06:52:46.677Z",
-      "updatedAt": "2026-11-09T21:02:36.095Z"
+      "updatedAt": "2026-11-17T11:17:28.345Z"
     },
     "researchkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/researchkit/SKILL.md",
-      "skillFolderHash": "b83838d0dadbef99362d01f57003223fc0807a6e",
+      "skillFolderHash": "59ab1d4059570d8fda2ef6e457303397d80e90f6",
       "installedAt": "2026-07-22T08:06:47.096Z",
-      "updatedAt": "2026-11-09T21:02:36.092Z"
+      "updatedAt": "2026-11-17T11:17:28.341Z"
     },
     "skillkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/skillkit/SKILL.md",
-      "skillFolderHash": "8b957f2d2e17a4905c995249b1ddf0527ccab074",
+      "skillFolderHash": "3c79edb2e9f295a99167a601d7e063a991bdb4c3",
       "installedAt": "2026-07-22T08:06:47.098Z",
-      "updatedAt": "2026-11-09T21:02:36.094Z"
+      "updatedAt": "2026-11-17T11:17:28.342Z"
     },
     "domainkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/domainkit/SKILL.md",
-      "skillFolderHash": "f886b7830fc43477fc86c8b12cdbb7855a8535d7",
+      "skillFolderHash": "f8bb9d25fd9e01cfe6d32e9b4fe895f9a6b9a009",
       "installedAt": "2026-07-22T09:29:46.121Z",
-      "updatedAt": "2026-11-09T21:02:36.061Z"
+      "updatedAt": "2026-11-17T11:17:28.332Z"
     },
     "statuskit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/statuskit/SKILL.md",
-      "skillFolderHash": "39b90e1149a59a26b0782912ae25478072515dd1",
+      "skillFolderHash": "84d0b16fee3e478aff4aba7c3699fb83ed266f92",
       "installedAt": "2026-07-23T06:48:41.413Z",
-      "updatedAt": "2026-11-09T21:02:36.094Z"
+      "updatedAt": "2026-11-17T11:17:28.343Z"
     },
     "afkkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/afkkit/SKILL.md",
-      "skillFolderHash": "c609e25dec4a9652682ff542546e64fae30b2669",
+      "skillFolderHash": "ac33070287060d38f6a65c79fc29befb60e610ab",
       "installedAt": "2026-07-24T15:41:33.523Z",
-      "updatedAt": "2026-11-09T21:02:36.052Z"
+      "updatedAt": "2026-12-01T11:33:21.523Z",
+      "commit": "00067491d602ff4b441ea9af5630259f19d1b5a1"
     },
     "validatekit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/validatekit/SKILL.md",
-      "skillFolderHash": "0e89e2b801280b32beb8c5411747e7779acdd1e8",
+      "skillFolderHash": "2ee7637be03e86caa372c9794f2901d81b341b85",
       "installedAt": "2026-07-31T11:06:27.275Z",
-      "updatedAt": "2026-11-09T21:02:36.095Z"
+      "updatedAt": "2026-11-17T11:17:28.344Z"
     },
     "gitkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/gitkit/SKILL.md",
-      "skillFolderHash": "294de50660a4cad9692af029b094de0aa0795993",
+      "skillFolderHash": "f870c6d16f2c2764a7c842fadaff85f2cac2dbb3",
       "installedAt": "2026-08-01T19:51:05.378Z",
-      "updatedAt": "2026-11-09T21:02:36.061Z"
+      "updatedAt": "2026-11-20T13:01:20.440Z"
     },
     "mergekit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/mergekit/SKILL.md",
-      "skillFolderHash": "330841a9f886d5fb91ea357ca8f7b4965f887034",
+      "skillFolderHash": "f7d39c793e7844f3475c2661810c99568722ce88",
       "installedAt": "2026-08-01T19:51:05.382Z",
-      "updatedAt": "2026-11-09T21:02:36.063Z"
+      "updatedAt": "2026-12-01T11:33:21.635Z",
+      "commit": "00067491d602ff4b441ea9af5630259f19d1b5a1"
     },
     "wikikit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/wikikit/SKILL.md",
-      "skillFolderHash": "ac588202040060dbea1236cfeeb78374d928e9c6",
+      "skillFolderHash": "702afa28d509a2c99d4369e38839616fe129f477",
       "installedAt": "2026-08-06T06:56:44.017Z",
-      "updatedAt": "2026-11-09T21:02:36.095Z"
+      "updatedAt": "2026-11-17T11:17:28.345Z"
     },
     "designkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/designkit/SKILL.md",
-      "skillFolderHash": "91da47e1801dce0342bc9fe01604495e8174c78a",
+      "skillFolderHash": "1665c3ddc439fadf43567b4548ada1bf28ba5841",
       "installedAt": "2026-08-06T18:08:04.941Z",
-      "updatedAt": "2026-11-09T21:02:36.060Z"
+      "updatedAt": "2026-11-17T11:17:28.331Z"
     },
     "uikit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/uikit/SKILL.md",
-      "skillFolderHash": "e6d3acf22fa0d54c2b04c161220721914d9c8595",
+      "skillFolderHash": "f87862f2ae57bb6770ab0c4ffcb1155cf64fb8e4",
       "installedAt": "2026-08-06T18:08:04.951Z",
-      "updatedAt": "2026-11-09T21:02:36.094Z"
+      "updatedAt": "2026-11-23T07:01:50.768Z",
+      "commit": "a94a1e273f45ed679240a6184a7cc2d312da93b6"
     },
     "prototypekit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/prototypekit/SKILL.md",
-      "skillFolderHash": "5604e503b603116b0a9b238a3001c4286c442fca",
+      "skillFolderHash": "9356bb2c5417d76ecbc6a0ab42822d700d4ca323",
       "installedAt": "2026-08-07T11:31:59.708Z",
-      "updatedAt": "2026-11-09T21:02:36.079Z"
+      "updatedAt": "2026-11-17T11:17:28.340Z"
     },
     "promptkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/promptkit/SKILL.md",
-      "skillFolderHash": "1f4b0dcea3c4c5ce57e583f563a7a6117ba5885e",
+      "skillFolderHash": "6cc6c8ecff081bd58abe1e2b6a07cfa9f5f29a05",
       "installedAt": "2026-08-07T14:56:01.492Z",
-      "updatedAt": "2026-11-09T21:02:36.079Z"
+      "updatedAt": "2026-11-17T11:17:28.339Z"
     },
     "refactorkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/refactorkit/SKILL.md",
-      "skillFolderHash": "aaf1c7de87b87fab3b6671ebcccdbef4e517e7d1",
+      "skillFolderHash": "0ae3269f71b75ad7418ba47cb366f496f7bac75b",
       "installedAt": "2026-08-09T07:15:47.259Z",
-      "updatedAt": "2026-11-09T21:02:36.090Z"
+      "updatedAt": "2026-11-17T11:17:28.340Z"
     },
     "debugkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/debugkit/SKILL.md",
-      "skillFolderHash": "56602088bab7bc35b44b214be84737dc92bca435",
+      "skillFolderHash": "9c88ffea85f42815f24c7b795b1941e8f5be169e",
       "installedAt": "2026-08-17T08:01:12.766Z",
-      "updatedAt": "2026-11-09T21:02:36.060Z"
+      "updatedAt": "2026-11-17T11:17:28.330Z"
     },
     "tutorkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/tutorkit/SKILL.md",
-      "skillFolderHash": "c46194b22e16c3e0a48cc661ca984b60e84bbf8a",
+      "skillFolderHash": "386941657f45ada1dfdb5ee808cd9db472a6ff59",
       "installedAt": "2026-08-18T08:54:12.488Z",
-      "updatedAt": "2026-11-09T21:02:36.094Z"
-    },
-    "paseokit": {
-      "source": "mimukit/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mimukit/skills.git",
-      "skillPath": "skills/paseokit/SKILL.md",
-      "skillFolderHash": "53d32c4ee84c9a6e46e33ad2c7ad7ed8b5256a1e",
-      "installedAt": "2026-08-19T08:08:19.234Z",
-      "updatedAt": "2026-11-09T21:02:36.077Z"
+      "updatedAt": "2026-11-17T11:17:28.344Z"
     },
     "releasekit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/releasekit/SKILL.md",
-      "skillFolderHash": "97935a02d374480e743a788e8c36ad63b7ca5b06",
+      "skillFolderHash": "181398d72d7aeb75b071477295ffbdb626674b12",
       "installedAt": "2026-08-19T08:08:19.238Z",
-      "updatedAt": "2026-11-09T21:02:36.091Z"
+      "updatedAt": "2026-11-17T11:17:28.341Z"
     },
     "testkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/testkit/SKILL.md",
-      "skillFolderHash": "bd05b1dd42f2a7c6649d4549d0ff12147ad29330",
+      "skillFolderHash": "8d0faf525cf71d64288abbaf51b4ea2124067adc",
       "installedAt": "2026-08-19T08:08:19.241Z",
-      "updatedAt": "2026-11-09T21:02:36.094Z"
+      "updatedAt": "2026-11-17T11:17:28.344Z"
     },
     "ideakit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/ideakit/SKILL.md",
-      "skillFolderHash": "2be019a2d6c1fffed8c34d0890f870dccc2ee0e5",
+      "skillFolderHash": "36f2233406b55afe2f78f363e657432c1c12ccef",
       "installedAt": "2026-08-19T18:29:28.666Z",
-      "updatedAt": "2026-11-09T21:02:36.062Z"
+      "updatedAt": "2026-11-17T11:17:28.335Z"
     },
     "namekit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/namekit/SKILL.md",
-      "skillFolderHash": "6bab9ed73fb90c45eec54667abbd830d12ce84a1",
+      "skillFolderHash": "c79da8c651497ee8ac665f069c0af95765ffe1dd",
       "installedAt": "2026-08-22T06:36:36.823Z",
-      "updatedAt": "2026-11-09T21:02:36.075Z"
+      "updatedAt": "2026-11-17T11:17:28.337Z"
     },
     "seokit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/seokit/SKILL.md",
-      "skillFolderHash": "03438c4f0f473b5b4d95c6bcb766d383c729294e",
+      "skillFolderHash": "00aeca472278fd3693d9b9b5c114a6834aaf1fc9",
       "installedAt": "2026-10-04T08:33:41.153Z",
-      "updatedAt": "2026-11-09T21:02:36.093Z"
+      "updatedAt": "2026-11-17T11:17:28.342Z"
     },
     "motionkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/motionkit/SKILL.md",
-      "skillFolderHash": "b794bcd11d1a30ab82ed9f33af6d1b059710372e",
+      "skillFolderHash": "d4bcdaa36ba120b56e1ea61d0907e99b31a32587",
       "installedAt": "2026-10-24T10:43:26.360Z",
-      "updatedAt": "2026-11-09T21:02:36.063Z"
+      "updatedAt": "2026-11-17T11:17:28.336Z"
     },
     "dbkit": {
       "source": "mimukit/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mimukit/skills.git",
       "skillPath": "skills/dbkit/SKILL.md",
-      "skillFolderHash": "6da91b600a87f35952145b4fcbf5d4ef4b308675",
+      "skillFolderHash": "5577675460ac992212f9997390fcb409e6a57e05",
       "installedAt": "2026-11-09T21:02:36.059Z",
-      "updatedAt": "2026-11-09T21:02:36.059Z"
+      "updatedAt": "2026-11-17T11:17:28.330Z"
     }
   },
   "dismissed": {

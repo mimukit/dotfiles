@@ -1,19 +1,17 @@
 # Stacked branches: the `gh stack` surface
 
-Reference for gitkit's [Stacked branches](./SKILL.md#stacked-branches) section. Read this only when a run actually touches a stack; nothing else in gitkit depends on it.
-
 A **stack** is a chain of branches in one repository where each branch targets the one below it and the bottom targets trunk. Opening a pull request per layer means each one reviews as its own small diff, and merging any of them merges every unmerged layer below it, bottom-up, with the layers above rebased automatically.
 
 ## Preflight
 
 ```sh
-gh --version                         # 2.94.0 or newer
-git --version                        # 2.20 or newer
+gh --version                         # 2.94.0 or newer for the issue-dependency flags
+git --version                        # 2.36 or newer
 gh extension list | grep gh-stack    # extension installed?
 ```
 
 - **Missing extension** → `gh extension install github/gh-stack`. Say the line rather than working around it.
-- **`gh` older than 2.94.0** → the stack commands need 2.90.0, and the issue-dependency flags a caller may pair with them need 2.94.0. Treat 2.94.0 as the floor, and when the version is below it say which half is unavailable rather than refusing outright.
+- **`gh` older than 2.94.0** → the extension itself runs on `gh` 2.0 or newer with Git 2.36 or newer (gh-stack v0.3.0 README, checked 2026-11-16), but the issue-dependency flags a caller may pair with it (`--blocked-by`, `--add-blocked-by`) need 2.94.0. Below 2.94.0, say that the dependency flags are unavailable and keep the stack commands.
 - **A fork** → stop. All branches in a stack must live in **one repository**; cross-fork stacks are not supported. Say this at setup, not when a push fails.
 - **A repo requiring signed commits** → say that a server-side rebase produces **unsigned** commits, and rebase locally with `gh stack rebase` instead of letting GitHub do it.
 
@@ -69,9 +67,9 @@ Render it bottom layer first, so the reading order matches the merge order.
 
   Before they run it, the working tree must be clean, no rebase may be in progress, and the history must be linear.
 
-## Degradation: no extension, no problem
+## Degradation without the extension
 
-The extension automates the branching and the base refs. Neither is magic, so a stack is reproducible with plain git plus one flag:
+The extension automates the branching and the base refs. Plain git plus one flag reproduces a stack:
 
 ```sh
 git switch -c <new-branch> <parent-branch>    # the layer

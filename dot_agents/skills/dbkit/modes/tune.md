@@ -1,7 +1,5 @@
 # Mode `tune`: find why a query is slow
 
-`tune` finds why one named query is slow and proposes one change. The evidence is a plan from the database where the query is slow; code supplies the SQL and the N+1 patterns. `tune` edits no file.
-
 ### 1. Find the SQL
 
 Run [Stack detection](../SKILL.md#stack-detection), then trace the named query to the code that builds it.
@@ -18,13 +16,14 @@ The main evidence is `EXPLAIN (ANALYZE, BUFFERS)` from the database where the qu
 
 - **No pasted plan?** Give the exact `EXPLAIN (ANALYZE, BUFFERS)` command with the SQL from [Find the SQL](#1-find-the-sql) filled in, and say where to run it. Then stop.
 - **A production-named script?** When the user asks dbkit to run `db:prod:query` or a similar script, refuse per the [connection guard](../SKILL.md#the-connection-guard) and give the `EXPLAIN` command for the user to run.
+- **A table with RLS?** The plan comes from the app role: `SET ROLE <app role>;` before `EXPLAIN`. A plan taken as the owner or a superuser skips the policies and counts as plan shape only.
 - **A local plan** counts as evidence only when the user states the production row counts and the plan's row counts on each large table fall within 10× of them. Otherwise it shows plan shape only, and the report says so.
 
 **Done when** a pasted plan is in hand, or the exact `EXPLAIN` command is given and the mode has stopped.
 
 ### 3. Diagnose
 
-Read the plan through the engine file's plan table (Postgres: [Reading a plan for tune](../engines/postgres.md#reading-a-plan-for-tune)). Compare estimated and actual rows first.
+Read the plan through the engine file's plan table (Postgres: [Reading a plan for tune](../engines/postgres-tune.md#reading-a-plan-for-tune)). Compare estimated and actual rows first.
 
 - Label every claim **from plan** or **from code**.
 - Crown the cause that owns the most time or buffers. Name runners-up in one line each.
@@ -33,7 +32,7 @@ Read the plan through the engine file's plan table (Postgres: [Reading a plan fo
 
 ### 4. Propose one change
 
-Propose one change for the crowned cause, taken from the plan table or a batched load for an N+1.
+Propose one change for the crowned cause, taken from the plan table or a batched load for an N+1: one statement shape, `WHERE user_id = ANY($1::bigint[])`, or the ORM's eager load.
 
 When the change is an index:
 

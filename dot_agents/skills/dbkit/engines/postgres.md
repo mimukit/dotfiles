@@ -1,30 +1,37 @@
 # dbkit: Postgres
 
-It gives the Postgres facts behind [the schema standard](../SKILL.md#the-schema-standard); check each version limit against the detected major version.
-
 ## Locks per DDL statement
-
-The lock decides the risk first, and table size decides it second. `ACCESS EXCLUSIVE` blocks every read and write on the table; `SHARE` blocks writes and allows reads; `SHARE UPDATE EXCLUSIVE` allows both.
 
 | Statement | Lock | Cost | Safe path |
 | --- | --- | --- | --- |
 | `ADD COLUMN`, nullable, no default | `ACCESS EXCLUSIVE` | Catalog only, instant | Safe with a lock timeout |
 | `ADD COLUMN … DEFAULT <constant>` | `ACCESS EXCLUSIVE` | Instant on PG 11+; rewrite before 11 | Safe with a lock timeout on 11+ |
 | `ADD COLUMN … DEFAULT <volatile>` (`gen_random_uuid()`, `random()`, `clock_timestamp()`) | `ACCESS EXCLUSIVE` | Rewrites the table | Add nullable, set the default for new rows, backfill in batches |
+| `ADD COLUMN … GENERATED … AS IDENTITY` | `ACCESS EXCLUSIVE` | Rewrites the table | Add a nullable `bigint`, set its sequence default for new rows, backfill in batches |
+| `ADD COLUMN … GENERATED ALWAYS AS (…) STORED` | `ACCESS EXCLUSIVE` | Rewrites the table | A virtual column on PG 18 when no index needs it; else a plain column set by the application or a trigger, backfilled in batches |
+| `ADD COLUMN … GENERATED ALWAYS AS (…)`, virtual (PG 18) | `ACCESS EXCLUSIVE` | Catalog only, instant; cannot be indexed | Safe with a lock timeout; index the expression instead |
 | `ADD COLUMN … NOT NULL`, no default | `ACCESS EXCLUSIVE` | Fails on a table with rows | Add nullable or with a constant default |
 | `ALTER COLUMN … SET NOT NULL` | `ACCESS EXCLUSIVE` | Scans the table under the lock | `ADD CONSTRAINT c CHECK (col IS NOT NULL) NOT VALID`, `VALIDATE CONSTRAINT c`, `SET NOT NULL` (PG 12+ skips the scan), drop `c` |
 | `ADD CONSTRAINT … FOREIGN KEY` | `SHARE ROW EXCLUSIVE` on both tables | Scans the referencing table | Add it `NOT VALID`, then `VALIDATE CONSTRAINT` in a separate migration |
-| `ADD CONSTRAINT … CHECK` | `ACCESS EXCLUSIVE` | Scans the table | Add it `NOT VALID`, then `VALIDATE CONSTRAINT` |
+| `ADD CONSTRAINT … CHECK` | `ACCESS EXCLUSIVE` | Scans the table | Add it `NOT VALID`, then `VALIDATE CONSTRAINT` in a separate migration |
 | `VALIDATE CONSTRAINT` | `SHARE UPDATE EXCLUSIVE` | Scans; reads and writes continue | Safe |
-| `CREATE INDEX` | `SHARE` | Blocks writes for the whole build | `CREATE INDEX CONCURRENTLY` |
+| `CREATE INDEX` | `SHARE` | Blocks writes for the whole build | `CREATE INDEX CONCURRENTLY`; on a partitioned table, the per-partition form in [Concurrent index builds](#concurrent-index-builds) |
 | `CREATE INDEX CONCURRENTLY` | `SHARE UPDATE EXCLUSIVE` | Two scans; waits for open transactions | Safe; see [Concurrent index builds](#concurrent-index-builds) |
 | `DROP INDEX` | `ACCESS EXCLUSIVE` | Instant once the lock is held | `DROP INDEX CONCURRENTLY` |
 | `ADD UNIQUE` or `ADD PRIMARY KEY` | `ACCESS EXCLUSIVE` | Builds an index under the lock | `CREATE UNIQUE INDEX CONCURRENTLY idx …`, then `ADD CONSTRAINT name UNIQUE USING INDEX idx` (or `PRIMARY KEY USING INDEX`) |
-| `DROP COLUMN` | `ACCESS EXCLUSIVE` | Catalog only | Ship code that no longer reads the column first (contract step) |
-| `RENAME COLUMN` or `RENAME TO` | `ACCESS EXCLUSIVE` | Catalog only; breaks running code | Expand, migrate, contract |
-| `ALTER COLUMN … TYPE` | `ACCESS EXCLUSIVE` | Rewrites table and indexes, except `varchar(n)` to a larger `n` or `text` | New column, backfill, switch reads, drop the old one |
+| `DROP COLUMN` | `ACCESS EXCLUSIVE` | Catalog only; destroys data | Ship code that no longer reads the column first (contract step) |
+| `DROP TABLE` | `ACCESS EXCLUSIVE` | Catalog only; destroys data | Contract step. Optionally rename it to `_deprecated_<name>` one release first, so a straggler fails loudly and the rename can be undone |
+| `RENAME COLUMN` | `ACCESS EXCLUSIVE` | Catalog only; breaks running code | Expand, migrate, contract |
+| `RENAME TO` (table) | `ACCESS EXCLUSIVE` | Catalog only; breaks running code | `ALTER TABLE old RENAME TO new; CREATE VIEW old AS SELECT * FROM new;` in one transaction, and drop the view in the contract step. A simple view is auto-updatable since PG 9.3, so old code keeps reading and writing. `SELECT *` freezes the view's column list, and an ORM may reject a view with no primary key |
+| `ALTER COLUMN … TYPE` | `ACCESS EXCLUSIVE` | Rewrites table and indexes, `int` to `bigint` included. No rewrite for `varchar(n)` to a larger `n` or `text`, or for more `numeric` precision at the same scale | New column, backfill, switch reads, drop the old one |
 | `SET DEFAULT` or `DROP DEFAULT` | `ACCESS EXCLUSIVE` | Catalog only | Safe with a lock timeout |
 | `ALTER TYPE … ADD VALUE` (enum) | `ACCESS EXCLUSIVE` on the type | Catalog only; the new value is unusable in the same transaction | Its own migration |
+| `CREATE TABLE … PARTITION OF` | `ACCESS EXCLUSIVE` on the parent | Catalog only for a new partition; scans a DEFAULT partition under the lock | Safe with a lock timeout. When that timeout keeps failing on a busy parent, create the table alone and `ATTACH PARTITION` it, which takes a weaker lock on the parent |
+| `ATTACH PARTITION` | `SHARE UPDATE EXCLUSIVE` on the parent; `ACCESS EXCLUSIVE` on the attached table and on a DEFAULT partition | Scans the attached table, and a DEFAULT partition, under the lock, and builds each parent index the table lacks | Build the parent's indexes on the table first. Add a `CHECK` that admits only rows inside the partition bounds, with `col IS NOT NULL` because a `CHECK` passes on `NULL` (`NOT VALID`, then `VALIDATE CONSTRAINT` in a separate migration), so the attach skips the scan; drop the `CHECK` after |
+| `DETACH PARTITION` | `ACCESS EXCLUSIVE` on the parent and the partition; `SHARE` on each table whose foreign key references the parent | Catalog only | `DETACH PARTITION … CONCURRENTLY` on PG 14+ |
+| `DETACH PARTITION … CONCURRENTLY` | `SHARE UPDATE EXCLUSIVE` on the parent; `ACCESS EXCLUSIVE` on the partition at the end | Waits for every transaction that uses the parent; refused in a transaction block or when a DEFAULT partition exists | Safe, with the `statement_timeout` of a concurrent index build. An interrupted run leaves the partition pending detach (`pg_inherits.inhdetachpending`), a rerun of the same statement fails, and no other partition of the table can detach; a rerun checks for that state first and finishes it with `ALTER TABLE parent DETACH PARTITION p FINALIZE` |
+
+`DEFAULT now()` is a constant default: `now()` is stable, so the add is instant on PG 11+. Every existing row gets the migration's transaction time, so a `created_at` added to an old table dates every old row falsely.
 
 ## Timeouts and the lock queue
 
@@ -37,7 +44,18 @@ SET lock_timeout = '5s';
 SET statement_timeout = '15min';
 ```
 
-Inside a transaction, use `SET LOCAL`. A migration that hits the lock timeout fails cleanly and holds nothing; retry it a few times with a pause, and never raise the timeout instead. A concurrent index build can run long, so give that statement a `statement_timeout` of `0` or one that fits the build.
+Inside a transaction, use `SET LOCAL`. A migration that hits the lock timeout fails cleanly and holds nothing; retry it a few times with a pause, and never raise the timeout instead. A concurrent statement is the exception: a failure partway can leave an `INVALID` index or a partition pending detach, so its retry checks for that state first. A concurrent index build can run long, so give that statement a `statement_timeout` of `0` or one that fits the build.
+
+- **Run migrations over a direct or session-mode connection**, never a transaction-mode or statement-mode pooler (PgBouncer in those modes, a Neon `-pooler` host, Supabase port 6543). That pooler can hand each statement to a different server connection, so the session `SET` may not reach the next statement and the lock timeout silently does nothing. Session-mode pooling is safe.
+- **A file outside a transaction ends with `RESET lock_timeout; RESET statement_timeout;`**, so its settings do not stay on a reused connection.
+- **Every file is safe to rerun.** A retry after a timeout can find part of the file applied, so use `IF NOT EXISTS` and `IF EXISTS` where the statement takes them, and check for an `INVALID` index first under [Concurrent index builds](#concurrent-index-builds).
+- **Find the blockers before the deploy.** Give the user this query to run on the primary; each row is a transaction the migration would queue behind:
+
+```sql
+SELECT pid, state, xact_start, query
+FROM pg_stat_activity
+WHERE xact_start < now() - interval '1 min';
+```
 
 ## Concurrent index builds
 
@@ -53,6 +71,7 @@ WHERE NOT i.indisvalid;
 ```
 
 - Recover with `DROP INDEX CONCURRENTLY name;` and build it again, or with `REINDEX INDEX CONCURRENTLY name;` on PG 12+.
+- `CREATE INDEX CONCURRENTLY` is refused on a partitioned table. Create the parent's index with `CREATE INDEX parent_idx ON ONLY parent (…)`, which builds nothing and starts `INVALID`. Build each partition's index with `CREATE INDEX CONCURRENTLY`, then run `ALTER INDEX parent_idx ATTACH PARTITION partition_idx` for each. The parent's index turns valid once every partition has an attached index; until then the query above lists it, so finish the attaches rather than drop it.
 
 ## Batched backfill
 
@@ -67,6 +86,15 @@ WHERE id >= :start AND id < :start + 5000
 
 The runner steps `:start` across the id range, commits each batch, and pauses so replicas keep up. Where concurrent workers claim rows, pick each batch's ids with `FOR UPDATE SKIP LOCKED`. A migrator that runs a file in one transaction defeats batching, so a large backfill runs as a script outside it.
 
+The "not yet done" predicate (`AND total_cents IS NULL`) makes a rerun idempotent. In READ COMMITTED, a batch that waits on a row lock rechecks it, so the batch does not overwrite a concurrent app write.
+
+After a large backfill, run `ANALYZE <table>`. A new expression index also has no statistics until `ANALYZE` runs.
+
+## Functions and triggers
+
+- **A `SECURITY DEFINER` function fixes its path and its callers.** Give it `SET search_path = ''` (or a fixed list) and run `REVOKE EXECUTE ON FUNCTION … FROM PUBLIC`, then grant it to the roles that need it. Otherwise a caller who can create objects in a schema on the path takes over the function's privileges.
+- **`CREATE OR REPLACE FUNCTION` with a new argument list creates an overload**, and the old signature stays. Drop the old one explicitly in the same migration.
+
 ## Version limits
 
 | Version | What it adds |
@@ -76,7 +104,7 @@ The runner steps `:start` across the id range, commits each batch, and pauses so
 | PG 13 | `gen_random_uuid()` built in, with no extension |
 | PG 14 | `DETACH PARTITION … CONCURRENTLY` |
 | PG 15 | `UNIQUE NULLS NOT DISTINCT`, which allows one `NULL` |
-| PG 18 | `uuidv7()` built in |
+| PG 18 | `uuidv7()` built in; virtual generated columns, the default kind for a generated column |
 
 ## Types to avoid
 
@@ -92,79 +120,14 @@ The runner steps `:start` across the id range, commits each batch, and pauses so
 
 ## Index types
 
-Take the first row that fits the query:
-
-| The query | Index |
-| --- | --- |
-| `=`, `<`, `>`, `BETWEEN`, `ORDER BY`, prefix `LIKE 'abc%'` | B-tree (the default) |
-| Filters one hot subset (`WHERE status = 'active'`) | Partial B-tree with that `WHERE` |
-| Filters on an expression (`lower(email)`) | Expression index; the query must use the same expression |
-| Reads a few extra columns after the filter | Covering B-tree, `INCLUDE (col, …)`, for an index-only scan |
-| `jsonb` containment, arrays, full-text search | GIN |
-| Ranges, geometry, `EXCLUDE` constraints (no overlapping bookings) | GiST |
-| A very large table in natural insert order (time series) | BRIN |
+- **Prefix `LIKE 'abc%'`** uses a plain B-tree only under the C collation. Under any other collation, build the B-tree with `text_pattern_ops` or `varchar_pattern_ops`.
+- **`jsonb` containment** uses GIN. `jsonb_path_ops` is smaller and supports `@>`, `@?`, `@@`, but not `?`, `?|`, `?&`.
+- **Full-text search** uses the two-argument `to_tsvector('english', col)` in index and query. The one-argument form is not immutable, so an expression index cannot use it.
+- **An `EXCLUDE` constraint** (no overlapping bookings) uses GiST. Its scalar `=` part (`room_id WITH =`) needs the `btree_gist` extension.
 
 ## Partitioning
 
 - Partition only a table past about 100 million rows whose queries filter on one key, or whose retention drops data by that key. Below that, partitions add planning cost and gain nothing.
-- `RANGE` suits time, `LIST` suits a small set of discrete values, `HASH` spreads a table with no natural key. Use declarative partitioning, never table inheritance.
-- A query that does not filter on the partition key scans every partition.
 - A primary key or unique constraint must include the partition key; no constraint is unique across partitions.
-- Drop old data with `DETACH PARTITION` (concurrently on PG 14+) and `DROP TABLE`, never with a bulk `DELETE`.
-
-## Catalog queries for audit
-
-Foreign keys with no index whose leading columns cover them:
-
-```sql
-SELECT c.conrelid::regclass AS table_name, c.conname AS foreign_key
-FROM pg_constraint c
-WHERE c.contype = 'f'
-  AND NOT EXISTS (
-    SELECT 1 FROM pg_index i
-    WHERE i.indrelid = c.conrelid
-      AND (string_to_array(i.indkey::text, ' ')::int2[])[1:cardinality(c.conkey)] @> c.conkey
-  );
-```
-
-Indexes with the same definition on one table:
-
-```sql
-SELECT indrelid::regclass AS table_name, array_agg(indexrelid::regclass) AS indexes
-FROM pg_index
-GROUP BY indrelid, indkey::text, indclass::text,
-         coalesce(indexprs::text, ''), coalesce(indpred::text, '')
-HAVING count(*) > 1;
-```
-
-Invalid indexes: the query in [Concurrent index builds](#concurrent-index-builds).
-
-Unused indexes are **needs production stats**: dev counters say nothing about production, and each replica keeps its own. Give this query for the user to run on the primary and each replica:
-
-```sql
-SELECT s.relname AS table_name, s.indexrelname AS index_name, s.idx_scan,
-       pg_size_pretty(pg_relation_size(s.indexrelid)) AS size
-FROM pg_stat_user_indexes s
-JOIN pg_index i ON i.indexrelid = s.indexrelid
-WHERE s.idx_scan = 0 AND NOT i.indisunique
-ORDER BY pg_relation_size(s.indexrelid) DESC;
-```
-
-Table sizes and bloat are **needs production stats** the same way.
-
-## Reading a plan for tune
-
-Compare each node's estimated `rows` with its actual `rows` and `loops` first; most bad plans start with a bad estimate.
-
-| Symptom in the plan | Likely cause | Change to propose |
-| --- | --- | --- |
-| `Seq Scan` on a large table with a high `Rows Removed by Filter` | No index the filter can use: none exists, the column is wrapped in a function, the types differ, or a `LIKE` starts with `%` | An index that matches the filter as written, or a query that matches the index |
-| Estimated rows off from actual by 10× or more | Stale statistics, or correlated columns | `ANALYZE` the table; `CREATE STATISTICS` for the correlated columns |
-| `Nested Loop` with a large `loops` count on the inner side | The inner join key has no index, or the outer estimate is low | An index on the inner join key; fix the estimate first |
-| `Index Scan` followed by a large `Rows Removed by Filter` | The index covers only part of the filter | A composite index with the remaining equality column |
-| `Sort Method: external merge`, or `Hash` with `Batches` above 1 | The operation spills to disk | An index in the `ORDER BY` order; else name `work_mem` as the cause for the operator |
-| `Buffers: shared read` far above `shared hit` | The query touches more pages than the cache holds | A covering or narrower index; fewer columns selected |
-| `Index Only Scan` with a high `Heap Fetches` | The visibility map lags | A vacuum on the table, named for the operator |
-| A large `OFFSET` with most rows discarded | Offset pagination | Keyset pagination on an indexed column |
-
-Server settings (`work_mem`, `shared_buffers`) are a cause to name, never a change dbkit proposes.
+- Drop old data with `DETACH PARTITION` (concurrently on PG 14+) and `DROP TABLE`, never with a bulk `DELETE`. `DETACH PARTITION … CONCURRENTLY` cannot run in a transaction block and is refused when the table has a DEFAULT partition, so a table with that retention has no DEFAULT partition.
+- Create future partitions ahead of time, because with no DEFAULT partition an insert that matches no partition fails. A scheduled job keeps partitions several periods ahead, through `pg_partman` when the project already runs it (`premake`, 4 by default) and plain `CREATE TABLE … PARTITION OF` otherwise. Leave `pg_partman` retention unset, because `run_maintenance()` runs inside a transaction and so cannot detach concurrently. A monitoring check alerts when the next period's partition is missing. The partition jobs and the alert are operations work: dbkit writes neither, and the mode's hand-off names both.
