@@ -1,4 +1,7 @@
 {
+  "syncClaudeAiPlugins": false,
+  "disableClaudeAiConnectors": true,
+  "syncClaudeAiSkills": false,
   "env": {
     "DISABLE_TELEMETRY": "1",
     "IS_DEMO": "1"

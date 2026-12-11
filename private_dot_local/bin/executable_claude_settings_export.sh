@@ -104,7 +104,8 @@ JQ_PROGRAM='
                      then (split($home) | join("__HOME__")) else . end);
   only(["env", "attribution", "permissions", "model", "hooks", "statusLine",
         "effortLevel", "modelSettings", "awaySummaryEnabled", "tui", "theme",
-        "fileCheckpointingEnabled", "terminalProgressBarEnabled"])
+        "fileCheckpointingEnabled", "terminalProgressBarEnabled",
+        "syncClaudeAiPlugins", "syncClaudeAiSkills", "disableClaudeAiConnectors"])
   | (if has("env") then .env |= only(["DISABLE_TELEMETRY", "IS_DEMO"]) else . end)
   | (if has("attribution") then .attribution |= only(["commit", "pr"]) else . end)
   | (if has("permissions") then .permissions |= only(["allow", "deny", "defaultMode"]) else . end)
