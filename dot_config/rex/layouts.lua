@@ -38,7 +38,7 @@ rex.action{
 
 rex.bind("ctrl+b>shift+u", "upx")
 
-local devaloy_hosts = { "devaloy-ovh", "devaloy-metal" }
+local devaloy_hosts = { "devaloy-nova", "devaloy-metal" }
 
 rex.action{
   name = "devup",
