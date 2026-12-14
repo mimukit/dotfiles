@@ -27,9 +27,9 @@ Host brainaloy-metal
 	HostName brainaloy-metal
   IdentitiesOnly yes
 
-Host devaloy-ovh
+Host devaloy-nova
 	User dev
-	HostName devaloy-ovh
+	HostName devaloy-nova
   IdentitiesOnly yes
 
 Host devaloy-metal
