@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://skills.sh/schemas/config.json
+# /Users/mukit/.config/skills/config.yaml
+#
+# Global config for the skills CLI. topgrade's Skills step (upx) runs
+# `skills update -g`, which stops on a Yes/No prompt when skills.sh flags a
+# skill. mimukit/skills is my own repo, so skip the audit for it only. Third
+# party sources keep the audit.
+audit:
+  exclude:
+    - mimukit/skills
