@@ -1,7 +1,7 @@
 ---
 name: afkkit
 description: >-
-  Run a groomed `ready` GitHub issue through the whole build span unattended, covering worktree, implement, commit, QA plan, acceptance check, fix, and open PR, so one issue reaches a reviewable PR with no human at the keyboard. Use when the user says "run issue #N unattended" or "work the ready issues while I'm away". It starts from a groomed issue; planning and grooming stay attended.
+  Run a groomed `ready` GitHub issue, or a hotfix spec, through the whole build span unattended, covering worktree, implement, commit, QA plan, acceptance check, fix, and open PR, so the work reaches a reviewable PR with no human at the keyboard. Use when the user says "run issue #N unattended", "work the ready issues while I'm away", or "run this hotfix unattended". It starts from a groomed issue or a written spec; planning and grooming stay attended.
 license: MIT
 allowed-tools: Bash, Read, Grep, Glob, Edit, Write, Task, Agent, SendMessage, Skill
 metadata:
@@ -22,11 +22,13 @@ afkkit runs a groomed `ready` issue unattended, from an isolated worktree to an 
 
 ## When this fires
 
-If the user names neither an issue number nor `all`, ask which.
+If the user names neither an issue number, `all`, nor a hotfix, ask which.
+
+**Input `hotfix` → read [hotfix.md](hotfix.md), then follow it.** A hotfix run takes a written spec in place of an issue and cuts its worktree through gitkit `hotfix`. hotfix.md overrides this file where they differ.
 
 **Run it from the main checkout, in the session you are already in.** One command does the whole span: issuekit `start` acquires the worktree, and every step works inside it by path. There is no separate session to open in the worktree and no build prompt to type there.
 
-**Start a detached run only when the user asks for a detached or background run.** A detached run uses `relaunch.sh`, the script beside this file: `relaunch.sh [--agent '<cmd>'] <n>` runs `<cmd> "afkkit <n>"` headless in the main checkout (`claude -p` by default, `--agent 'codex exec'` on Codex) and starts it again when the session dies mid-run, under [Session relaunch](#session-relaunch). The user cannot watch a detached run in their session. When the script cannot run (no `gh`, or no headless command on the host), run the headless command once; nothing restarts it. `relaunch.sh` takes one issue number only; start a detached batch as `<cmd> "afkkit all yes"`, run once, under [Batch mode](#batch-mode-all). An in-session run gets no automatic restart: when its session dies, the user runs `afkkit <n>` again and the [resume table](#resume-an-interrupted-run) picks the resume point.
+**Start a detached run only when the user asks for a detached or background run.** A detached run uses `relaunch.sh`, the script beside this file: `relaunch.sh [--agent '<cmd>'] <n>` runs `<cmd> "afkkit <n>"` headless in the main checkout (`claude -p` by default, `--agent 'codex exec'` on Codex) and starts it again when the session dies mid-run, under [Session relaunch](#session-relaunch). The user cannot watch a detached run in their session. When the script cannot run (no `gh`, or no headless command on the host), run the headless command once; nothing restarts it. `relaunch.sh` takes one issue number, or `--hotfix <slug> '<spec>'` for a hotfix; start a detached batch as `<cmd> "afkkit all yes"`, run once, under [Batch mode](#batch-mode-all). An in-session run gets no automatic restart: when its session dies, the user runs `afkkit <n>` again and the [resume table](#resume-an-interrupted-run) picks the resume point.
 
 ## Preflight (once per invocation)
 
@@ -175,7 +177,7 @@ An issue already `in-progress` is **not** a refusal. issuekit takes its adopt pa
 One read of the issue body and the code it touches, in the session, before any code exists. It finds every gap between what the issue specifies and what building it requires, and settles each one under [the decision policy](#the-decision-policy):
 
 - **Missing decisions.** Product choices or trade-offs a human would normally make. → Pick the option that best fits the issue, the plan it links, and the code as it stands, and write a `decision` line.
-- **Attended work.** A phase marked `Attended:` in the issue, or a human pick such as a design choice or a mockup approval. → Make the pick the same way and write a `decision` line. When the pick needs an image, make the options with the kit that owns them (uikit `mockup` when installed), pick one, and name the image paths in the line.
+- **Attended work.** A phase marked `Attended:` in the issue, or a human pick such as a design choice or a mockup approval. → Make the pick the same way and write a `decision` line. When the pick needs an image, make the options with the kit that owns them (uikit `mockup` when installed), pick one, and name the image paths in the line. A plan or issue with a `Mockup approved` row has no visual pick left: build to that mockup, and make no new options.
 - **An outward action outside [the run's authorization](#the-contract)**, such as filing follow-up issues. → Do not take it. Write each one as a `decision` line that names the action for the user to take after review, so the PR body lists it.
 - **Missing mechanics.** File names, minor edge cases, naming, ambiguities a competent implementer fills uncontroversially. → Write each choice as a `mechanic` line.
 

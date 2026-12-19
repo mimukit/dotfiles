@@ -16,7 +16,7 @@ If GitHub reports that the token lacks the `gist` scope, tell the user. Leave au
 
 ### Upload and share the round
 
-1. Use the plan serial, round, and tracking issue from the current work. Ask for any of these that you cannot determine.
+1. Use the plan serial, round, and tracking issue from the current work. Ask for any of these that you cannot determine. When the caller says that no issue exists, skip the issue comment and return the raw URLs.
 2. Clone the gist with `git clone --depth 1 https://gist.github.com/<id>.git` into a temporary directory.
 3. Name each PNG `<plan serial>-r<round>-<screen>-<theme>-<width>.png`. Put the files at the gist root. Use a new round for changed images so each published filename keeps the same bytes.
 4. Commit and push the PNG files with Git in the gist clone. Keep mockup images out of code repository commits, including plans and orphan branches.
@@ -24,7 +24,7 @@ If GitHub reports that the token lacks the `gist` scope, tell the user. Leave au
 6. Post all images from the round in one tracking issue comment. On a retry, reuse the comment if it already contains the round.
 7. Show the same images in chat. Give the user the issue comment URL.
 
-**Done when** each raw URL serves its PNG and the issue comment embeds the complete round.
+**Done when** each raw URL serves its PNG and the issue comment embeds the complete round, or the caller has the raw URLs when no issue exists.
 
 ### Record approval
 

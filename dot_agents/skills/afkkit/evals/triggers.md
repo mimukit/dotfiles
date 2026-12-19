@@ -15,6 +15,12 @@ Run each prompt in a fresh session and record whether afkkit fired and which bra
 - "Work the ready issues while I'm away"
 - "afkkit all"
 
+**hotfix**
+
+- "Run this hotfix unattended: login returns 500 when the session cookie is expired, it should redirect to /login"
+- "afkkit hotfix \"pricing page shows the monthly price on the annual plan; expect $96/yr\""
+- "afkkit hotfix-expired-session"
+
 ## Should not fire
 
 - "Implement #42" (implementkit: attended build)
@@ -22,3 +28,4 @@ Run each prompt in a fresh session and record whether afkkit fired and which bra
 - "Plan the email resend feature" (plankit: no issue yet)
 - "My PR is red, fix the CI" (mergekit: an open PR)
 - "Open a PR for this branch" (prkit: the PR step alone)
+- "Start a hotfix for the login crash" (gitkit `hotfix`: worktree only, attended)

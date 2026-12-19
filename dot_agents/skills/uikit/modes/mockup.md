@@ -42,7 +42,7 @@ When the user asks to publish a round or the project instructions require public
 
 ### 6. Hand off
 
-**Called by a build skill** (implementkit, afkkit, or another kit that runs uikit as a step)? Return the image paths and the design read of each option, then stop.
+**Called by another kit** (implementkit, afkkit, grillkit, or another kit that runs uikit as a step)? Return the image paths and the design read of each option, then stop. After a publish, return the raw URLs and the issue comment URL in place of the paths. The caller asks for the pick and records the approval.
 
 **What changed.** List the image files created or published.
 
