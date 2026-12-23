@@ -73,6 +73,7 @@ rex.bind("resize/enter", "client.mode.exit")
 
 -- Custom actions. Ctrl+B u opens the project picker (was the sesh picker).
 -- Ctrl+B Shift+U opens the upx system update layout.
+-- Ctrl+B Shift+K updates agent skills on this Mac and the Devaloy hosts.
 -- Ctrl+B w opens a git worktree on devaloy-metal.
 require("projects")
 require("layouts")

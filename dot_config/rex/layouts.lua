@@ -40,6 +40,32 @@ rex.bind("ctrl+b>shift+u", "upx")
 
 local devaloy_hosts = { "devaloy-nova", "devaloy-metal" }
 
+-- Run fn, and record its error under name so the other hosts still run.
+local function attempt(failures, name, fn)
+  local ok, err = pcall(fn)
+  if not ok then
+    failures[#failures + 1] = name .. ": " .. tostring(err)
+  end
+end
+
+local function raise(failures)
+  if #failures > 0 then
+    error(table.concat(failures, "\n"), 0)
+  end
+end
+
+-- Open a session that runs input on each Devaloy host.
+local function ensure_on_devaloy(label, input, failures)
+  for _, host in ipairs(devaloy_hosts) do
+    attempt(failures, host, function()
+      session.ensure(label, {
+        window_label = label,
+        layout = shell(label, input),
+      }, rex.server(host))
+    end)
+  end
+end
+
 rex.action{
   name = "devup",
   title = "Devaloy Updates",
@@ -48,21 +74,32 @@ rex.action{
   keywords = "devup devaloy update remote hosts",
   run = function()
     local failures = {}
-    for _, host in ipairs(devaloy_hosts) do
-      local ok, err = pcall(function()
-        session.ensure("devaloy_update", {
-          window_label = "devaloy_update",
-          layout = shell("devaloy_update", "devaloy update"),
-        }, rex.server(host))
-      end)
-      if not ok then
-        failures[#failures + 1] = host .. ": " .. tostring(err)
-      end
-    end
-    if #failures > 0 then
-      error(table.concat(failures, "\n"), 0)
-    end
+    ensure_on_devaloy("devaloy_update", "devaloy update", failures)
+    raise(failures)
   end,
 }
 
 rex.bind("ctrl+b>shift+d", "devup")
+
+-- skillup: run the skmi alias on this Mac and on each Devaloy host.
+-- Ctrl+B Shift+K, the palette, or `rex do skillup`.
+rex.action{
+  name = "skillup",
+  title = "Skill Updates",
+  description = "Update agent skills on this Mac and each Devaloy host.",
+  category = "Sessions",
+  keywords = "skillup skmi skills agent update remote hosts devaloy macbook",
+  run = function()
+    local failures = {}
+    attempt(failures, "this Mac", function()
+      session.open("skill_update", {
+        window_label = "skill_update",
+        layout = shell("skill_update", "skmi", os.getenv("HOME")),
+      })
+    end)
+    ensure_on_devaloy("skill_update", "skmi", failures)
+    raise(failures)
+  end,
+}
+
+rex.bind("ctrl+b>shift+k", "skillup")
