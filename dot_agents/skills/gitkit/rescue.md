@@ -30,6 +30,7 @@ git -C "$WT" reflog                              # HEAD moves in this worktree
 git -C "$WT" reflog show "$BRANCH"               # a branch that was reset or deleted
 git -C "$WT" show ORIG_HEAD --stat               # where a rebase, merge, or reset started
 git -C "$WT" stash list
+git -C "$REPO" for-each-ref refs/gitkit/dropped/  # branches the drop exception deleted
 git -C "$REPO" fsck --lost-found --no-reflogs    # commits no ref and no log remembers
 ```
 

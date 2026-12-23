@@ -39,11 +39,11 @@ Skip the check when the user already named the branch for this run ("commit on m
 
 ```sh
 git worktree list --porcelain | grep -E '^branch refs/heads/(issue|hotfix)-'; \
-gh pr list --state merged --limit 1 --json number -q '.[].number' 2>/dev/null; \
+git log --first-parent -10 --format='%p|%s' <base> | awk -F'|' '{ if (split($1,p," ")>1 || $2 ~ /\(#[0-9]+\)$/) n++ } END { if (n>=5) print "pr-history" }'; \
 gh api "repos/{owner}/{repo}/branches/<base>/protection" >/dev/null 2>&1 && echo protected
 ```
 
-Any output is a signal: an `issue-*` or `hotfix-*` worktree, a merged pull request, or a protected base branch. A `gh` failure counts as no signal. With no signal, commit on the base branch and push as usual.
+Any output is a signal: an `issue-*` or `hotfix-*` worktree, a protected base branch, or a base branch where at least half of the last 10 first-parent commits came through a pull request, as a merge commit or a squash subject that ends in `(#N)`. A repo that mostly commits straight to its base branch gives no signal, even when it holds an old merged pull request. A `gh` failure counts as no signal. With no signal, commit on the base branch and push as usual.
 
 **With a signal, ask once for the whole run and stop until the user answers.** Offer three choices, and recommend `hotfix-*` for a fix or a quick change and `issue-*` for anything else:
 

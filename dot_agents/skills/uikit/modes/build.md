@@ -4,7 +4,9 @@
 
 Walk [the ladder](../SKILL.md#the-precedence-ladder) and name the rung that matched. Detect the stack from the project's manifest and config rather than assuming, naming the framework, styling system, component library, and whether it's Tailwind v3 or v4, because [that distinction changes what renders](../stack.md). Greenfield or undeclared, default to **Tailwind v4 + shadcn/ui** and say out loud that it's a default. Name whether the surface ships to phones (a responsive app, a PWA, a mobile-first route), because that decides whether [the mobile layer](../SKILL.md#the-mobile-layer) applies.
 
-This step is done when the rung, the stack, whether the surface ships to phones, and every behavior the request specifies are named.
+Apply [the mockup gate](../SKILL.md#the-mockup-gate). At tier 1 or at tier 2 with no open visual choice, build now and ask nothing about mockups. When the gate needs a mockup and the session is attended, run [`mockup`](mockup.md) first and build the option the user picks. A calling build skill that runs unattended makes the pick itself.
+
+This step is done when the rung, the gate tier, the stack, whether the surface ships to phones, and every behavior the request specifies are named.
 
 ### 2. State the design read
 

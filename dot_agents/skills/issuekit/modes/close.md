@@ -23,7 +23,7 @@ Compute the dependent moves for the preview with [the transition rule](../SKILL.
 
 This step is done when the user approves the previewed line or declines it. A decline stops the run before the close.
 
-**A merge instruction is the approval when mergekit calls `close`.** mergekit calls `close` after it merges a PR on a direct human ask. That ask already covers the issue close and the teardown, so print the preview line and run it without a wait. A "keep the worktree" or "keep the branch" in the ask still applies.
+**When mergekit calls `close`, the user approved this scope with the merge.** mergekit calls `close` only after a direct human ask to merge, and it prints the issue close, the teardown, and the QA screenshot deletion before that merge. Print the preview line again, then run it without a wait. A "keep the worktree" or "keep the branch" in the ask still applies.
 
 ### 3. Reconcile the tracker
 

@@ -142,7 +142,7 @@ git -C "$REPO" branch -d "$BRANCH"
 - **One confirmation per removal.** A list of worktrees and branches takes one answer per row, never one answer for the set.
 - **A prepared worktree runs its teardown first.** When the `gitkit-prepared` marker exists and the worktree declares `teardown:`, run it after the dirty check and the confirmation, before `git worktree remove`. A failed teardown keeps the worktree and reports the failure. [Teardown](./prepare.md#teardown) holds the procedure.
 
-**The squash exception is the only `-D` gitkit runs.** A squash-merged branch never passes `-d`, because the squash commit has no ancestry link back to the branch. Use `-D` only when `gh` reports a merged pull request for the branch and that pull request's `headRefOid` equals the local branch tip:
+**gitkit runs `-D` under two exceptions only: squash and drop.** A squash-merged branch never passes `-d`, because the squash commit has no ancestry link back to the branch. Use `-D` only when `gh` reports a merged pull request for the branch and that pull request's `headRefOid` equals the local branch tip:
 
 ```sh
 gh pr list --head "$BRANCH" --state merged --json number,headRefOid --jq '.[0]'
@@ -150,6 +150,19 @@ git -C "$REPO" rev-parse "$BRANCH"     # must equal headRefOid, or -D is off the
 ```
 
 A tip that moved after the merge holds commits the merge never saw, so the branch stays and the report names it. Name the pull request number in that row's confirmation.
+
+**The drop exception deletes a branch whose work is obsolete but never merged.** A caller such as catchupkit reaches it only with a DROP verdict that the human confirmed. It lifts the `gitkitCreated` rule for the branch, and the worktree rules above still hold. Save the tip first, so the drop costs one command to undo:
+
+```sh
+git -C "$REPO" update-ref "refs/gitkit/dropped/$BRANCH" "$BRANCH"
+git -C "$REPO" branch -D "$BRANCH"
+```
+
+- **The row confirmation names what goes.** List each commit that is not on `origin/$BASE` (`git log --oneline "origin/$BASE..$BRANCH"`) and the backup ref.
+- **A kept worktree keeps the branch.** When the worktree stays (dirty, adopted, or a failed teardown), the branch stays too, and the report names both.
+- **The remote branch goes only after its pull request is closed.** Save its tip as `refs/gitkit/dropped/origin/$BRANCH` when it differs from the local tip, then run `git push origin --delete "$BRANCH"`. Never delete the head of an open pull request.
+- **Never overwrite a backup ref.** When `refs/gitkit/dropped/$BRANCH` exists, add `-2`, `-3`, and so on.
+- **Undo** is `git branch "$BRANCH" "refs/gitkit/dropped/$BRANCH"`. Name it in the report.
 
 **The merged-PR exception lifts the marker rule and the confirmation rule for one PR's own workspace.** When a human tells a caller to merge or close one pull request, and the caller then sees it merged, that instruction is the confirmation to remove the worktree of the PR's head branch and the local head branch. They go whether gitkit created them or not, with no further prompt. The caller passes the PR number, and the exception reaches that one branch and its worktree only. These guards still hold, and each one keeps its item and names it in the report:
 
@@ -240,7 +253,7 @@ The runnable form of the rule above. A sync has **two halves, in this order**: f
 4. **Count the review threads.** When a pull request is open, count its unresolved threads from the GraphQL `reviewThreads` connection. This step asks nothing; the count goes into the hand-off. Ends with a thread count, or with no open pull request.
 5. **Rebase onto the base.** Run `git -c rerere.enabled=true rebase "origin/$BASE"`. Ends when the rebase reports success or stops on a conflict.
 6. **Resolve every conflict.** For each stop, list the files with `git diff --name-only --diff-filter=U`. Sort each conflict by [Conflicts](#conflicts), write the mechanical resolutions, and ask one question round for the rest. Write the ruled resolutions, run `git diff --check`, stage the files, then `git rebase --continue`. Repeat for every remaining stop. Ends when no conflict marker remains and the rebase is complete, or, for an unattended caller, on an aborted rebase with its open asks returned.
-7. **Refresh a prepared worktree.** When the `gitkit-prepared` marker exists and the sync took commits, run `prepare`'s change check and the block it selects, per [prepare.md](./prepare.md#2-decide-what-runs). It runs before the gate, because a gate that runs on a stale install or a stale schema fails for the wrong reason. A failed block stops the sync before the push. Ends with the block's exit code, or with nothing watched changed, or with no marker.
+7. **Refresh a prepared worktree.** When the `gitkit-prepared` marker exists and the sync took commits, run `prepare`'s [author check](./prepare.md#2-check-who-changed-what-runs), then its change check and the block it selects, per [prepare.md](./prepare.md#3-decide-what-runs). It runs before the gate, because a gate that runs on a stale install or a stale schema fails for the wrong reason. A failed block stops the sync before the push. Ends with the block's exit code, or with nothing watched changed, or with no marker.
 8. **Prove the branch still works.** Run the repository's own test and build gate. Report a failure with its output and stop before the push. Ends with a pass, or a stop.
 9. **Push with a lease.** Run `git push --force-with-lease origin "$BRANCH"`. A rejected lease means somebody pushed while you rebased: fetch, show the new commits, and ask before any retry. Ends when the remote branch matches the local one.
 
@@ -267,7 +280,7 @@ A bare `git pull` does whatever the user's `pull.rebase` and `pull.ff` config sa
 
 ## `prepare`
 
-Make a worktree ready to run with the commands its repository declares in a `## Worktree setup` section of its agent-guide file: `setup:` on the first run, `update:` when a watched path changed, and `teardown:` before [Remove](#remove) deletes the worktree. A `gitkit-prepared` marker in the worktree's admin directory records the commit each run passed at. Teardown runs only where that marker exists, so gitkit never removes a resource it did not set up.
+Make a worktree ready to run with the commands its repository declares in a `## Worktree setup` section of its agent-guide file: `setup:` on the first run, `update:` when a watched path changed, and `teardown:` before [Remove](#remove) deletes the worktree. A `gitkit-prepared` marker in the worktree's admin directory records the commit each run passed at. Teardown runs only where that marker exists, so gitkit never removes a resource it did not set up. When another author changed the setup declaration, a lockfile, or a package manifest on the branch, gitkit shows the diff and asks before any of it runs.
 
 The procedure, the declaration format, the template, and the lockfile list live in **[prepare.md](./prepare.md)**. Read it when a run prepares a worktree, when a sync took commits on a prepared one, and when a removal meets one.
 

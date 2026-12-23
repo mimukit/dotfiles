@@ -89,7 +89,21 @@ Read only the lockfiles at the worktree root. More than one install lockfile at 
 
 Find the `## Worktree setup` section and each labelled block in it. A label with no fenced block after it is a broken declaration: name the label and stop, rather than run a half-read section. Ends when each of the four labels is read or known to be absent, or when no section exists.
 
-### 2. Decide what runs
+### 2. Check who changed what runs
+
+A block and an install run code from the branch, and a pull request lets another person write that branch. Before anything runs, find the authors of the branch's own commits, with `<base>` from [the base ref](./SKILL.md#the-base-ref):
+
+```sh
+git -C "$WT" log --format=%ae "origin/<base>..HEAD" | sort -u     # compare with: git config user.email
+git -C "$WT" diff --name-only "origin/<base>...HEAD"
+```
+
+- **Every commit is the user's own, or the branch has none.** Go on.
+- **Another author wrote a commit.** Look in the diff for the files that decide what runs: the agent-guide file, every lockfile in [the lockfiles](#the-lockfiles), and every package manifest (`package.json`, `pyproject.toml`, `Gemfile`, `go.mod`). When none changed, go on. When one changed, print the diff of each changed file and ask the human before anything runs. An unattended caller runs nothing, and it gets back "setup changed by another author" with the paths, to escalate in its own way.
+
+Ends when the branch is the user's own, nothing that decides what runs changed, or the human answered.
+
+### 3. Decide what runs
 
 Take the first row that matches:
 
@@ -112,7 +126,7 @@ git -C "$WT" rev-list --count "$SHA"..HEAD    # how far HEAD moved, for the repo
 
 Ends with one named action, or with "nothing changed since `<sha>`".
 
-### 3. Run it
+### 4. Run it
 
 ```sh
 log="${TMPDIR:-/tmp}/gitkit-prepare-$(basename "$WT").log"
@@ -124,7 +138,7 @@ Run the block once, into a log. A non-zero exit stops prepare: report the block,
 
 Ends with exit 0, or with the failure reported.
 
-### 4. Write the marker
+### 5. Write the marker
 
 Write the `HEAD` SHA to the marker, as [The marker](#the-marker) shows. Ends when the marker holds the SHA the block ran at.
 
@@ -141,8 +155,9 @@ Write the `HEAD` SHA to the marker, as [The marker](#the-marker) shows. Ends whe
 [Remove](./SKILL.md#remove) runs this after its dirty check and its confirmation, and before `git worktree remove`, because the declared command and the scripts it calls live in the worktree that is about to go.
 
 1. **Check both conditions.** The marker exists, and the worktree's own agent-guide file declares `teardown:`. When either is absent, run nothing: without the marker gitkit did not prepare this worktree, and without the block there is nothing to undo. Ends with a run or a named skip.
-2. **Run the block** exactly as [Run it](#3-run-it) runs one, with the same three variables. Ends with an exit code.
-3. **A failure keeps the worktree.** Report the block, the exit code, and the tail, and stop the removal of this worktree. The worktree is the only handle on whatever the teardown failed to remove, so removing it would orphan that resource. Ends with the removal allowed, or stopped with its reason.
+2. **Check who changed it**, as [the author check](#2-check-who-changed-what-runs) does for the agent-guide file alone. A `teardown:` block that another author changed runs only after the human reads its diff and says yes. Ends with the block cleared, or with a named skip.
+3. **Run the block** exactly as [Run it](#4-run-it) runs one, with the same three variables. Ends with an exit code.
+4. **A failure keeps the worktree.** Report the block, the exit code, and the tail, and stop the removal of this worktree. The worktree is the only handle on whatever the teardown failed to remove, so removing it would orphan that resource. Ends with the removal allowed, or stopped with its reason.
 
 When teardown leaves new untracked files behind, `git worktree remove` refuses. Report the files; never reach for `--force`.
 

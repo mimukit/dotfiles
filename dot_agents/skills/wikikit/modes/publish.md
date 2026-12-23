@@ -126,7 +126,7 @@ jobs:
             ' "$f" > "$out/$flat.md"
           done
 
-      - uses: Andrew-Chen-Wang/github-wiki-action@v5
+      - uses: Andrew-Chen-Wang/github-wiki-action@1bbb4280446f9630e8e21a18012cbacf3b0f992e # v5.0.6
         with:
           path: .wiki-build
           # The flatten step above owns page naming and link rewriting, so the
@@ -138,7 +138,7 @@ jobs:
           dry-run: true
 ```
 
-The template pins `actions/checkout@v7` and `Andrew-Chen-Wang/github-wiki-action@v5`, the current majors, and v5.0.6 still takes the `preprocess` and `dry-run` inputs (checked 2026-11-16).
+The template pins `actions/checkout@v7`, a first-party action, to its current major. It pins `Andrew-Chen-Wang/github-wiki-action`, a third-party action that one person owns, to the full commit SHA of `v5.0.6`, so a moved tag cannot change the code that pushes to the wiki. That release takes the `preprocess` and `dry-run` inputs (checked 2026-12-19). To upgrade, read the new release, then replace the SHA and its version comment together.
 
 Keep these four choices:
 

@@ -19,7 +19,7 @@ Take the Merge path or the [Fix path](#fix-path), whichever verdict the reviewer
    - The local HEAD differs from the PR's `headRefOid`, or the worktree has uncommitted changes.
 
    Name what you found in the question, and offer the PR you would pick. Ends when one open PR is resolved, or on the reviewer's answer.
-2. **Confirm only on a doubt**, per [Never merge automatically](../SKILL.md#never-merge-automatically). A direct instruction to merge or close this PR is the confirmation, so do not ask again. Bind it to a head SHA: the reviewed head that [`start`](./start.md#1-resolve-the-head) recorded, or else the `headRefOid` you read now. Ask, naming the PR number, title, and head SHA, only when one of these is true:
+2. **Confirm only on a doubt**, per [Never merge automatically](../SKILL.md#never-merge-automatically). A direct instruction to merge or close this PR approves the merge and the landing that issuekit runs after it, so ask no second time. Before the merge, print one line that names that whole scope, for example `merge #10 at a1b2c3d → close #42, update its dependents, remove the worktree issue-42-add-sso-login, delete the QA screenshots of its plans in ~/qakit/`. A "keep the worktree" or "keep the branch" in the instruction removes that part. Bind it to a head SHA: the reviewed head that [`start`](./start.md#1-resolve-the-head) recorded, or else the `headRefOid` you read now. Ask, naming the PR number, title, and head SHA, only when one of these is true:
 
    - The instruction is not a direct merge ask, for example "looks fine?" or "what do you think".
    - The instruction covers more than one PR, for example "merge them all".
@@ -108,6 +108,8 @@ Take the Merge path or the [Fix path](#fix-path), whichever verdict the reviewer
    **Where it landed.** Name each worktree and local branch that was removed, and each one that was kept, with its path and reason. When the removed worktree was this session's working directory, say so, and name the main checkout as the place to continue.
 
    **Next.** Name the next piece of work, naming a kit only when it's installed: an issue this merge unblocked, from either the issuekit `close` or the issuekit `sync` pass, is the strongest candidate (**issuekit `start <n>`**), otherwise the next PR waiting on you (`list`), otherwise **statuskit** to re-orient. If a dependent was unblocked *and* another PR is waiting, the PR wins. A merged `hotfix-*` PR whose repository declares `backport:` branches outranks both: the next move is **gitkit** `hotfix` backport for this PR, otherwise a `git cherry-pick -x` onto each branch through its own PR.
+
+   **Not live yet.** When a `deploy-*` tag exists, a merge is not a deploy. After the fetch, count the commits past the newest one with `git rev-list --count --cherry-pick --right-only --no-merges <tag>...origin/<base>`, and print one line: "<N> commits on `<base>` are not live since `<tag>`. Run **shipkit** to release and deploy." Without shipkit, name the project's deploy runbook or command. This line reports and does not replace the next move. When no `deploy-*` tag exists, write nothing here.
 
    **Migrations.** When the merge carried migration files, close the hand-off with this reminder, as the last thing the reviewer reads:
 
